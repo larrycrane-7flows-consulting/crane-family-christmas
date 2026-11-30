@@ -1,0 +1,19 @@
+# Crane Family Christmas calendar
+
+A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 12/27, 2026.
+
+**Live at https://christmas.larrycrane.net.** Nothing links to it, and it tells search engines not to index it. It is not private: anyone with the link can see it, and this repo is public.
+
+- **Hosting:** GitHub Pages from this repo's `main` branch. The `CNAME` file holds the domain. The DNS record is a CNAME for `christmas` at Namecheap, pointing to `larrycrane-7flows-consulting.github.io`. The main larrycrane.net site (Adobe Portfolio) is separate and untouched.
+- **Time grid:** 7am to 9pm, one column per day.
+- **Meal rows:** breakfast, lunch and dinner along the bottom. Click a cell to type the plan. Typed text saves in that browser only, so other people won't see it.
+- **Events:** copied by hand from Larry's eM Client calendar. The page does not sync. To change events, edit the `EVENTS` list near the top of the script in `index.html`, then commit and push. The site updates in about a minute.
+- **Left off on purpose:** trash/recycling and court reservation reminders. Pickleball (Tue 12/22) and Church (Sun 12/27) were already deleted from those dates in eM Client.
+
+## Change history
+
+| Date | Change |
+|---|---|
+| 2026-11-30 | Built the page. Added six events from eM Client: John & London's flight in (12/22), Bill & Mom arrive (12/22), Gesells arrive (12/23), Christmas Eve Service and Dinner at Eric & Sus' (12/24), John & London's flight out (12/27). Prefilled 12/24 dinner as "At Eric & Sus'". |
+| 2026-11-30 | Added from Larry: Pickleball 9 to 10:30am and Lunch at Club 11am to 12:30pm (12/23), Open Gifts 10 to 11am and Christmas Lunch 2 to 4pm (12/25), Old Town Scottsdale 11am to 3pm (12/26). |
+| 2026-11-30 | Moved from OneDrive into this repo and published at christmas.larrycrane.net. |

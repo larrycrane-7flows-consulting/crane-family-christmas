@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crane Family Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #0f3d2e;
+    --pine-2: #17543f;
+    --berry: #b3202c;
+    --berry-2: #d63a44;
+    --gold: #e2b33c;
+    --cream: #fffaf0;
+    --paper: #fffdf7;
+    --line: #e8dcc4;
+    --ink: #2b2118;
+    --hours: 14;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, #1d6b50 0, transparent 40%),
+      radial-gradient(circle at 85% 90%, #1d6b50 0, transparent 45%),
+      var(--pine);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* falling snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  .flake {
+    position: absolute; top: -12px; color: #fff; opacity: .85;
+    animation: fall linear infinite;
+    text-shadow: 0 0 4px rgba(255,255,255,.6);
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) translateX(var(--drift)) rotate(360deg); }
+  }
+
+  /* string of lights */
+  .lights { height: 34px; flex: none; position: relative; }
+  .lights svg { width: 100%; height: 100%; display: block; }
+  .bulb { animation: twinkle 1.6s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .35; } }
+
+  header {
+    flex: none;
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    padding: 0 24px 6px;
+    position: relative;
+  }
+  h1 {
+    font-family: "Mountains of Christmas", "Georgia", serif;
+    font-size: clamp(34px, 5.2vh, 60px);
+    margin: 0; color: #fff; letter-spacing: 1px;
+    text-shadow: 0 3px 0 var(--berry), 0 0 18px rgba(226,179,60,.55);
+  }
+  .holly { width: 54px; height: 44px; flex: none; }
+  .countdown {
+    position: absolute; right: 26px; top: 2px;
+    background: var(--berry); color: #fff; font-weight: 800; font-size: 13px;
+    padding: 6px 12px; border-radius: 999px; border: 2px dashed #fff;
+    box-shadow: 0 3px 0 #7d1520;
+  }
+  .dates {
+    position: absolute; left: 26px; top: 6px;
+    color: var(--gold); font-weight: 800; letter-spacing: 2px; font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  /* the calendar card, with a candy-cane frame */
+  .frame {
+    flex: 1; min-height: 0;
+    margin: 0 18px 16px;
+    padding: 8px;
+    border-radius: 18px;
+    background: repeating-linear-gradient(45deg, var(--berry) 0 14px, #fff 14px 28px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    display: flex;
+  }
+  .cal {
+    flex: 1; min-height: 0;
+    background: var(--paper);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 64px repeat(6, 1fr);
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+  }
+
+  /* day headers styled as gift tags */
+  .corner { background: var(--pine-2); }
+  .day {
+    background: var(--pine-2); color: #fff; text-align: center;
+    padding: 6px 4px 7px; position: relative;
+    border-left: 1px solid rgba(255,255,255,.15);
+  }
+  .day .dow { font-family: "Mountains of Christmas", serif; font-size: 24px; line-height: 1; }
+  .day .md { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--gold); }
+  .day .tag {
+    display: inline-block; margin-top: 3px; font-size: 10.5px; font-weight: 800;
+    background: var(--berry); padding: 1px 8px; border-radius: 6px;
+  }
+  .day.xmas { background: linear-gradient(#c9952a, var(--gold)); color: var(--pine); }
+  .day.xmas .md { color: var(--pine); }
+  .day.xmas .tag { color: #fff; }
+  .day.eve { background: linear-gradient(var(--berry), var(--berry-2)); }
+  .day.eve .tag { background: var(--pine); }
+
+  /* time gutter */
+  .times { position: relative; border-right: 2px solid var(--line); background: var(--cream); }
+  .times span {
+    position: absolute; right: 8px; transform: translateY(-50%);
+    font-size: 11px; font-weight: 800; color: #8a7a62;
+  }
+  .times span:first-child { transform: translateY(2px); }
+
+  /* day columns */
+  .col {
+    position: relative;
+    border-left: 1px solid var(--line);
+    background-image:
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, #f3ead8 1px, transparent 1px);
+    background-size: 100% calc(100% / var(--hours)), 100% calc(100% / (var(--hours) * 2));
+    background-position: 0 0, 0 0;
+  }
+  .col.xmas { background-color: #fff6dc; }
+  .col.eve { background-color: #fff1f0; }
+
+  .ev {
+    position: absolute; left: 5px; right: 5px;
+    border-radius: 8px; padding: 3px 7px;
+    font-size: 12px; line-height: 1.2; font-weight: 700; color: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 0 rgba(0,0,0,.18);
+    border-left: 5px solid rgba(255,255,255,.55);
+  }
+  .ev .t { display: block; font-size: 10.5px; font-weight: 800; opacity: .9; }
+  .ev.travel { background: #2e6f9e; }
+  .ev.family { background: var(--pine-2); }
+  .ev.church { background: var(--gold); color: var(--pine); border-left-color: #fff; }
+  .ev.dinner { background: var(--berry); }
+
+  /* meal rows */
+  .meals { display: contents; }
+  .meal-label {
+    background: var(--pine); color: #fff; font-size: 11px; font-weight: 800;
+    writing-mode: horizontal-tb; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 2px; line-height: 1.1;
+    border-top: 2px solid var(--gold);
+  }
+  .meal {
+    min-height: 40px; height: 6.2vh; padding: 5px 8px;
+    border-left: 1px solid var(--line); border-top: 2px solid var(--gold);
+    font-size: 12.5px; font-weight: 700; color: var(--berry);
+    background: #fbf3e2;
+    outline: none; overflow: hidden;
+  }
+  .meal:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--gold); }
+  .meal:empty::before { content: "\270E"; color: #d9c9a8; font-weight: 400; }
+  .meal-grid { display: contents; }
+
+  .legend {
+    position: absolute; right: 26px; bottom: -2px; display: none;
+  }
+
+  @media print {
+    @page { size: landscape; margin: 0.3in; }
+    body { overflow: visible; height: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .snow, .countdown { display: none; }
+    .frame { height: 7.4in; flex: none; }
+    .bulb { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="lights" aria-hidden="true">
+  <svg id="lights" viewBox="0 0 1200 34" preserveAspectRatio="none"></svg>
+</div>
+
+<header>
+  <div class="dates">Dec 22 - Dec 27, 2026</div>
+  <svg class="holly" viewBox="0 0 60 48" aria-hidden="true">
+    <path d="M30 26 C18 10 6 18 2 10 C10 12 12 4 20 6 C18 12 26 16 30 26Z" fill="#2f8a5b"/>
+    <path d="M30 26 C42 10 54 18 58 10 C50 12 48 4 40 6 C42 12 34 16 30 26Z" fill="#256f49"/>
+    <circle cx="25" cy="30" r="6" fill="#d22c38"/><circle cx="35" cy="30" r="6" fill="#b3202c"/><circle cx="30" cy="37" r="6" fill="#e04450"/>
+    <circle cx="23" cy="28" r="1.6" fill="#fff" opacity=".7"/>
+  </svg>
+  <h1>Crane Family Christmas</h1>
+  <svg class="holly" viewBox="0 0 60 48" aria-hidden="true" style="transform:scaleX(-1)">
+    <path d="M30 26 C18 10 6 18 2 10 C10 12 12 4 20 6 C18 12 26 16 30 26Z" fill="#2f8a5b"/>
+    <path d="M30 26 C42 10 54 18 58 10 C50 12 48 4 40 6 C42 12 34 16 30 26Z" fill="#256f49"/>
+    <circle cx="25" cy="30" r="6" fill="#d22c38"/><circle cx="35" cy="30" r="6" fill="#b3202c"/><circle cx="30" cy="37" r="6" fill="#e04450"/>
+    <circle cx="23" cy="28" r="1.6" fill="#fff" opacity=".7"/>
+  </svg>
+  <div class="countdown" id="countdown"></div>
+</header>
+
+<div class="frame">
+  <div class="cal" id="cal"></div>
+</div>
+
+<script>
+// Calendar events, pulled from eM Client on 2026-11-30. Times are 24-hour.
+const DAYS = [
+  { dow: "Tuesday",   md: "Dec 22" },
+  { dow: "Wednesday", md: "Dec 23" },
+  { dow: "Thursday",  md: "Dec 24", tag: "Christmas Eve", cls: "eve" },
+  { dow: "Friday",    md: "Dec 25", tag: "★ Christmas Day ★", cls: "xmas" },
+  { dow: "Saturday",  md: "Dec 26" },
+  { dow: "Sunday",    md: "Dec 27" },
+];
+
+const EVENTS = [
+  { day: 0, start: 14,   end: 15.5, kind: "travel", title: "✈️ John & London's flight lands 3:40pm" },
+  { day: 0, start: 16,   end: 17,   kind: "family", title: "🚗 Bill & Mom arrive" },
+  { day: 1, start: 9,    end: 10.5, kind: "family", title: "🏓 Pickleball" },
+  { day: 1, start: 11,   end: 12.5, kind: "dinner", title: "🥗 Lunch at Club" },
+  { day: 1, start: 15.5, end: 16.5, kind: "family", title: "🎄 Gesells arrive" },
+  { day: 3, start: 10,   end: 11,   kind: "church", title: "🎁 Open Gifts" },
+  { day: 3, start: 14,   end: 16,   kind: "dinner", title: "🎄 Christmas Lunch" },
+  { day: 4, start: 11,   end: 15,   kind: "travel", title: "🌵 Old Town Scottsdale" },
+  { day: 2, start: 15.5, end: 16.5, kind: "church", title: "⛪ Christmas Eve Service" },
+  { day: 2, start: 17,   end: 20,   kind: "dinner", title: "🍽️ Dinner at Eric & Sus'" },
+  { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am" },
+];
+
+// Meal plan defaults. Anything typed on the page is saved in this browser.
+const MEAL_DEFAULTS = { "Dinner-2": "At Eric & Sus'" };
+
+const FIRST = 7, LAST = 21, SPAN = LAST - FIRST;
+const MEALS = [["Breakfast", "🥞"], ["Lunch", "🥪"], ["Dinner", "🍗"]];
+
+function fmt(h) {
+  const hr = Math.floor(h), min = Math.round((h - hr) * 60);
+  const ampm = hr >= 12 ? "pm" : "am";
+  const h12 = ((hr + 11) % 12) + 1;
+  return h12 + (min ? ":" + String(min).padStart(2, "0") : "") + ampm;
+}
+
+const cal = document.getElementById("cal");
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+// header row
+cal.appendChild(el("div", "corner"));
+DAYS.forEach(d => {
+  const h = el("div", "day " + (d.cls || ""));
+  h.innerHTML = `<div class="dow">${d.dow}</div><div class="md">${d.md}</div>` + (d.tag ? `<div class="tag">${d.tag}</div>` : "");
+  cal.appendChild(h);
+});
+
+// time gutter
+const times = el("div", "times");
+for (let h = FIRST; h < LAST; h++) {
+  const s = el("span", null, fmt(h));
+  s.style.top = ((h - FIRST) / SPAN * 100) + "%";
+  times.appendChild(s);
+}
+cal.appendChild(times);
+
+// day columns with events
+DAYS.forEach((d, i) => {
+  const col = el("div", "col " + (d.cls || ""));
+  EVENTS.filter(e => e.day === i).forEach(e => {
+    const ev = el("div", "ev " + e.kind);
+    ev.style.top = ((e.start - FIRST) / SPAN * 100) + "%";
+    ev.style.height = "calc(" + ((e.end - e.start) / SPAN * 100) + "% - 2px)";
+    ev.innerHTML = `<span class="t">${fmt(e.start)} - ${fmt(e.end)}</span>${e.title}`;
+    col.appendChild(ev);
+  });
+  cal.appendChild(col);
+});
+
+// meal rows (click to type; saved in localStorage)
+const mealWrap = el("div", "meal-grid");
+MEALS.forEach(([name, icon]) => {
+  mealWrap.appendChild(el("div", "meal-label", icon + "<br>" + name));
+  DAYS.forEach((d, i) => {
+    const key = name + "-" + i;
+    const cell = el("div", "meal");
+    cell.contentEditable = "true";
+    cell.setAttribute("aria-label", name + " " + d.md);
+    cell.textContent = localStorage.getItem("ccx-" + key) ?? MEAL_DEFAULTS[key] ?? "";
+    cell.addEventListener("input", () => localStorage.setItem("ccx-" + key, cell.textContent.trim()));
+    mealWrap.appendChild(cell);
+  });
+});
+cal.appendChild(mealWrap);
+cal.style.gridTemplateRows = "auto 1fr repeat(3, auto)";
+
+// string of lights
+(function () {
+  const svg = document.getElementById("lights");
+  const colors = ["#ff4d5a", "#ffd54a", "#4ade80", "#60a5fa", "#f472b6"];
+  let path = "M0 6";
+  const n = 28, w = 1200 / n;
+  for (let i = 0; i < n; i++) path += ` Q ${i * w + w / 2} 22 ${(i + 1) * w} 6`;
+  let out = `<path d="${path}" stroke="#0a2a1f" stroke-width="2" fill="none"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = i * w + w / 2, c = colors[i % colors.length];
+    out += `<rect x="${x - 2.5}" y="12" width="5" height="4" fill="#333"/>`;
+    out += `<ellipse class="bulb" style="animation-delay:${(i % 5) * 0.3}s" cx="${x}" cy="22" rx="5" ry="8" fill="${c}" filter="drop-shadow(0 0 4px ${c})"/>`;
+  }
+  svg.innerHTML = out;
+})();
+
+// snow
+(function () {
+  const snow = document.getElementById("snow");
+  const chars = ["❄", "❅", "❆", "•"];
+  for (let i = 0; i < 45; i++) {
+    const f = el("div", "flake", chars[i % chars.length]);
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (8 + Math.random() * 14) + "px";
+    f.style.animationDuration = (8 + Math.random() * 12) + "s";
+    f.style.animationDelay = (-Math.random() * 20) + "s";
+    f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+    f.style.opacity = 0.4 + Math.random() * 0.5;
+    snow.appendChild(f);
+  }
+})();
+
+// countdown to Christmas
+(function () {
+  const now = new Date();
+  const xmas = new Date(2026, 11, 25);
+  const days = Math.ceil((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  const c = document.getElementById("countdown");
+  c.textContent = days > 1 ? `🎁 ${days} days until Christmas` : days === 1 ? "🎁 Christmas is tomorrow!" : days === 0 ? "🎅 Merry Christmas!" : "🎄 Merry Christmas!";
+})();
+</script>
+</body>
+</html>
