@@ -26,3 +26,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Bill & Mom and Gesells arrivals changed to travel (blue). |
 | 2026-11-30 | Old Town Scottsdale changed from copper to green. |
 | 2026-11-30 | Lunch: Wed at the Club, Thu sandwiches & chips. |
+| 2026-11-30 | All events use the same text size. Event boxes grow to fit their text. |
