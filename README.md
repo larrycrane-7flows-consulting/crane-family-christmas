@@ -27,3 +27,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Old Town Scottsdale changed from copper to green. |
 | 2026-11-30 | Lunch: Wed at the Club, Thu sandwiches & chips. |
 | 2026-11-30 | All events use the same text size. Event boxes grow to fit their text. |
+| 2026-11-30 | Removed the time range from event boxes; the left-side time scale shows it. Flight times in the titles stay. |
