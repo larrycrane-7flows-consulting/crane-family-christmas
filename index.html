@@ -146,7 +146,7 @@
     border-left: 5px solid rgba(255,255,255,.55);
   }
   .ev .t { display: block; font-size: 10.5px; font-weight: 800; opacity: .9; }
-  .ev.short { padding: 1px 6px; font-size: 11px; line-height: 1.15; }
+  .ev.short { padding: 1px 6px; line-height: 1.15; }
   .ev.short .t { display: inline; margin-right: 4px; }
   .ev.travel { background: #2e6f9e; }
   .ev.family { background: var(--pine-2); }
@@ -280,7 +280,7 @@ DAYS.forEach((d, i) => {
   EVENTS.filter(e => e.day === i).forEach(e => {
     const ev = el("div", "ev " + e.kind + (e.end - e.start <= 1.25 ? " short" : ""));
     ev.style.top = ((e.start - FIRST) / SPAN * 100) + "%";
-    ev.style.height = "calc(" + ((e.end - e.start) / SPAN * 100) + "% - 2px)";
+    ev.style.minHeight = "calc(" + ((e.end - e.start) / SPAN * 100) + "% - 2px)";
     ev.innerHTML = `<span class="t">${fmt(e.start)} - ${fmt(e.end)}</span>${e.title}`;
     col.appendChild(ev);
   });
