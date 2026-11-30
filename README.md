@@ -25,3 +25,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Blue now means travel only. Old Town Scottsdale changed to copper (outing). |
 | 2026-11-30 | Bill & Mom and Gesells arrivals changed to travel (blue). |
 | 2026-11-30 | Old Town Scottsdale changed from copper to green. |
+| 2026-11-30 | Lunch: Wed at the Club, Thu sandwiches & chips. |
