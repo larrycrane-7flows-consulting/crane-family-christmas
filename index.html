@@ -166,8 +166,6 @@
     background: #fbf3e2;
     outline: none; overflow: hidden;
   }
-  .meal:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--gold); }
-  .meal:empty::before { content: "\270E"; color: #d9c9a8; font-weight: 400; }
   .meal-grid { display: contents; }
 
   .legend {
@@ -238,8 +236,12 @@ const EVENTS = [
   { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am" },
 ];
 
-// Meal plan defaults. Anything typed on the page is saved in this browser.
-const MEAL_DEFAULTS = { "Dinner-2": "At Eric & Sus'" };
+// Meal plan, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank.
+const MEAL_PLAN = {
+  Breakfast: ["", "", "", "", "", ""],
+  Lunch:     ["", "", "", "", "", ""],
+  Dinner:    ["", "", "At Eric & Sus'", "", "", ""],
+};
 
 const FIRST = 7, LAST = 21, SPAN = LAST - FIRST;
 const MEALS = [["Breakfast", "🥞"], ["Lunch", "🥪"], ["Dinner", "🍗"]];
@@ -284,17 +286,13 @@ DAYS.forEach((d, i) => {
   cal.appendChild(col);
 });
 
-// meal rows (click to type; saved in localStorage)
+// meal rows, filled from MEAL_PLAN (read-only)
 const mealWrap = el("div", "meal-grid");
 MEALS.forEach(([name, icon]) => {
   mealWrap.appendChild(el("div", "meal-label", icon + "<br>" + name));
   DAYS.forEach((d, i) => {
-    const key = name + "-" + i;
     const cell = el("div", "meal");
-    cell.contentEditable = "true";
-    cell.setAttribute("aria-label", name + " " + d.md);
-    cell.textContent = localStorage.getItem("ccx-" + key) ?? MEAL_DEFAULTS[key] ?? "";
-    cell.addEventListener("input", () => localStorage.setItem("ccx-" + key, cell.textContent.trim()));
+    cell.textContent = MEAL_PLAN[name][i] || "";
     mealWrap.appendChild(cell);
   });
 });
