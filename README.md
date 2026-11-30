@@ -21,3 +21,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Added the meals Larry had typed on the page earlier: N/A for Tue breakfast and lunch, Fri lunch menu, Fri dinner leftovers, Sat lunch in town, N/A for Sun lunch and dinner. |
 | 2026-11-30 | Fixed spelling: "desert" to "dessert" in Fri lunch. |
 | 2026-11-30 | Added breakfasts (Wed cereal, Thu eggs & pancakes, Fri Einstein bagels, Sun eggs & waffles) and dinners (Tue pot pies, Wed red beans & rice). |
+| 2026-11-30 | Wed and Sat breakfast: cereal & yogurt w/ fruit. Moved red beans & rice to Sat dinner. Wed dinner: shredded beef tacos. |
