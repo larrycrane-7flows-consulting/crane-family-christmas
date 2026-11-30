@@ -149,6 +149,8 @@
   .ev.family { background: var(--pine-2); }
   .ev.church { background: var(--gold); color: var(--pine); border-left-color: #fff; }
   .ev.dinner { background: var(--berry); }
+  .ev.option { background: rgba(226,179,60,.18); color: var(--pine); border: 2px dashed var(--gold); box-shadow: none; }
+  .ev .note { display: block; font-weight: 600; opacity: .85; }
 
   /* meal rows */
   .meals { display: contents; }
@@ -229,7 +231,8 @@ const EVENTS = [
   { day: 3, start: 10,   end: 11,   kind: "church", title: "🎁 Open Gifts" },
   { day: 3, start: 14,   end: 16,   kind: "dinner", title: "🎄 Christmas Lunch" },
   { day: 4, start: 11,   end: 15,   kind: "family", title: "🌵 Old Town Scottsdale" },
-  { day: 2, start: 15.5, end: 16.5, kind: "church", title: "⛪ Christmas Eve Service" },
+  { day: 2, start: 15.5, end: 16.5, kind: "church", title: "⛪ Christmas Eve Service", note: "Sonoran Chapel. Also 5pm" },
+  { day: 1, start: 17,   end: 18,   kind: "option", title: "⛪ Option: Christmas Eve family service", note: "Sonoran Chapel" },
   { day: 2, start: 17,   end: 20,   kind: "dinner", title: "🍽️ Dinner at Eric & Sus'" },
   { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am" },
 ];
@@ -278,7 +281,7 @@ DAYS.forEach((d, i) => {
     const ev = el("div", "ev " + e.kind);
     ev.style.top = ((e.start - FIRST) / SPAN * 100) + "%";
     ev.style.minHeight = "calc(" + ((e.end - e.start) / SPAN * 100) + "% - 2px)";
-    ev.innerHTML = e.title;
+    ev.innerHTML = e.title + (e.note ? `<span class="note">${e.note}</span>` : "");
     col.appendChild(ev);
   });
   cal.appendChild(col);
