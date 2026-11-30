@@ -30,3 +30,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Removed the time range from event boxes; the left-side time scale shows it. Flight times in the titles stay. |
 | 2026-11-30 | Confirmed the 3:30pm Christmas Eve service on sonoranchapel.com/christmas. Added the 5pm Thu option as a note, and the Wed 12/23 5pm family service as a dashed option box. |
 | 2026-11-30 | Removed the service options. The family is going to the 3:30pm service so they reach Eric & Sus' by 5pm. |
+| 2026-11-30 | Renamed "Bill & Mom arrive" to "Bill & Lynda arrive". |
