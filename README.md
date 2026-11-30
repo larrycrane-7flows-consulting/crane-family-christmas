@@ -23,3 +23,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Added breakfasts (Wed cereal, Thu eggs & pancakes, Fri Einstein bagels, Sun eggs & waffles) and dinners (Tue pot pies, Wed red beans & rice). |
 | 2026-11-30 | Wed and Sat breakfast: cereal & yogurt w/ fruit. Moved red beans & rice to Sat dinner. Wed dinner: shredded beef tacos. |
 | 2026-11-30 | Blue now means travel only. Old Town Scottsdale changed to copper (outing). |
+| 2026-11-30 | Bill & Mom and Gesells arrivals changed to travel (blue). |
