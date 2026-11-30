@@ -18,3 +18,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Added from Larry: Pickleball 9 to 10:30am and Lunch at Club 11am to 12:30pm (12/23), Open Gifts 10 to 11am and Christmas Lunch 2 to 4pm (12/25), Old Town Scottsdale 11am to 3pm (12/26). |
 | 2026-11-30 | Moved from OneDrive into this repo and published at christmas.larrycrane.net. |
 | 2026-11-30 | Meal rows made read-only. Meals now come from the `MEAL_PLAN` list in `index.html` instead of being typed on the page. |
+| 2026-11-30 | Added the meals Larry had typed on the page earlier: N/A for Tue breakfast and lunch, Fri lunch menu, Fri dinner leftovers, Sat lunch in town, N/A for Sun lunch and dinner. |
