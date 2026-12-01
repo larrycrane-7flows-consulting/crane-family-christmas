@@ -6,7 +6,7 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 
 - **Hosting:** GitHub Pages from this repo's `main` branch. The `CNAME` file holds the domain. The DNS record is a CNAME for `christmas` at Namecheap, pointing to `larrycrane-7flows-consulting.github.io`. The main larrycrane.net site (Adobe Portfolio) is separate and untouched.
 - **Time grid:** 7am to 9pm, one column per day.
-- **Meal rows:** breakfast, lunch and dinner along the bottom. Read-only on the page. Meals come from the `MEAL_PLAN` list in `index.html`, which Claude updates when Larry sends changes.
+- **Meal rows:** two sections along the bottom, E&S's House first, then L&J's House, each with breakfast, lunch and dinner. Read-only on the page. Meals come from the `HOUSES` list in `index.html`, which Claude updates when Larry sends changes.
 - **Events:** copied by hand from Larry's eM Client calendar. The page does not sync. To change events, edit the `EVENTS` list near the top of the script in `index.html`, then commit and push. The site updates in about a minute.
 - **Left off on purpose:** trash/recycling and court reservation reminders. Pickleball (Tue 12/22) and Church (Sun 12/27) were already deleted from those dates in eM Client.
 
@@ -31,3 +31,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Confirmed the 3:30pm Christmas Eve service on sonoranchapel.com/christmas. Added the 5pm Thu option as a note, and the Wed 12/23 5pm family service as a dashed option box. |
 | 2026-11-30 | Removed the service options. The family is going to the 3:30pm service so they reach Eric & Sus' by 5pm. |
 | 2026-11-30 | Renamed "Bill & Mom arrive" to "Bill & Lynda arrive". |
+| 2026-11-30 | Split meals into two houses: E&S's House (listed first, empty for now) and L&J's House (the existing meals). |

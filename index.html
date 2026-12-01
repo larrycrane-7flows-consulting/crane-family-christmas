@@ -92,7 +92,7 @@
     background: var(--paper);
     border-radius: 12px;
     display: grid;
-    grid-template-columns: 64px repeat(6, 1fr);
+    grid-template-columns: 84px repeat(6, 1fr);
     grid-template-rows: auto 1fr auto;
     overflow: hidden;
   }
@@ -156,12 +156,18 @@
   .meal-label {
     background: var(--pine); color: #fff; font-size: 11px; font-weight: 800;
     writing-mode: horizontal-tb; display: flex; align-items: center; justify-content: center;
-    text-align: center; padding: 2px; line-height: 1.1;
-    border-top: 2px solid var(--gold);
+    text-align: center; padding: 2px 4px; line-height: 1.1;
+    border-top: 1px solid rgba(255,255,255,.2);
+  }
+  .house {
+    grid-column: 1 / -1;
+    background: linear-gradient(90deg, var(--berry), var(--berry-2));
+    color: #fff; font-weight: 800; font-size: 12.5px; letter-spacing: 1px;
+    padding: 3px 12px; border-top: 2px solid var(--gold);
   }
   .meal {
-    min-height: max(40px, 6.2vh); padding: 5px 8px;
-    border-left: 1px solid var(--line); border-top: 2px solid var(--gold);
+    min-height: max(26px, 3.4vh); padding: 4px 8px;
+    border-left: 1px solid var(--line); border-top: 1px solid var(--line);
     font-size: 12.5px; line-height: 1.25; font-weight: 700; color: var(--berry);
     background: #fbf3e2;
   }
@@ -235,12 +241,19 @@ const EVENTS = [
   { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am" },
 ];
 
-// Meal plan, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank.
-const MEAL_PLAN = {
-  Breakfast: ["N/A", "Cereal & yogurt w/ fruit", "Eggs & pancakes w/ blueberries", "Einstein bagels", "Cereal & yogurt w/ fruit", "Eggs & waffles w/ strawberries"],
-  Lunch:     ["N/A", "At the Club", "Sandwiches & chips", "Beef tenderloin, scalloped potatoes, cream spinach, rolls, dessert", "In town", "N/A"],
-  Dinner:    ["Pot pies", "Shredded beef tacos", "At Eric & Sus'", "Leftovers", "Red beans & rice", "N/A"],
-};
+// Meal plan by house, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank.
+const HOUSES = [
+  { name: "E&S's House", meals: {
+    Breakfast: ["", "", "", "", "", ""],
+    Lunch:     ["", "", "", "", "", ""],
+    Dinner:    ["", "", "", "", "", ""],
+  }},
+  { name: "L&J's House", meals: {
+    Breakfast: ["N/A", "Cereal & yogurt w/ fruit", "Eggs & pancakes w/ blueberries", "Einstein bagels", "Cereal & yogurt w/ fruit", "Eggs & waffles w/ strawberries"],
+    Lunch:     ["N/A", "At the Club", "Sandwiches & chips", "Beef tenderloin, scalloped potatoes, cream spinach, rolls, dessert", "In town", "N/A"],
+    Dinner:    ["Pot pies", "Shredded beef tacos", "At Eric & Sus'", "Leftovers", "Red beans & rice", "N/A"],
+  }},
+];
 
 const FIRST = 7, LAST = 21, SPAN = LAST - FIRST;
 const MEALS = [["Breakfast", "🥞"], ["Lunch", "🥪"], ["Dinner", "🍗"]];
@@ -285,18 +298,21 @@ DAYS.forEach((d, i) => {
   cal.appendChild(col);
 });
 
-// meal rows, filled from MEAL_PLAN (read-only)
+// meal rows by house, filled from HOUSES (read-only)
 const mealWrap = el("div", "meal-grid");
-MEALS.forEach(([name, icon]) => {
-  mealWrap.appendChild(el("div", "meal-label", icon + "<br>" + name));
-  DAYS.forEach((d, i) => {
-    const cell = el("div", "meal");
-    cell.textContent = MEAL_PLAN[name][i] || "";
-    mealWrap.appendChild(cell);
+HOUSES.forEach(h => {
+  mealWrap.appendChild(el("div", "house", "🏠 " + h.name));
+  MEALS.forEach(([name, icon]) => {
+    mealWrap.appendChild(el("div", "meal-label", icon + " " + name));
+    DAYS.forEach((d, i) => {
+      const cell = el("div", "meal");
+      cell.textContent = h.meals[name][i] || "";
+      mealWrap.appendChild(cell);
+    });
   });
 });
 cal.appendChild(mealWrap);
-cal.style.gridTemplateRows = "auto 1fr repeat(3, auto)";
+cal.style.gridTemplateRows = "auto 1fr repeat(" + HOUSES.length * (MEALS.length + 1) + ", auto)";
 
 // string of lights
 (function () {
