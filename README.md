@@ -32,3 +32,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Removed the service options. The family is going to the 3:30pm service so they reach Eric & Sus' by 5pm. |
 | 2026-11-30 | Renamed "Bill & Mom arrive" to "Bill & Lynda arrive". |
 | 2026-11-30 | Split meals into two houses: E&S's House (listed first, empty for now) and L&J's House (the existing meals). |
+| 2026-11-30 | Fri dinner at L&J's: leftovers changed to tamales. E&S's Fri lunch and dinner: at L&J's. |
