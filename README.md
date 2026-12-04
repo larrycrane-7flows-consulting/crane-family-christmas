@@ -35,3 +35,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-11-30 | Fri dinner at L&J's: leftovers changed to tamales. E&S's Fri lunch and dinner: at L&J's. |
 | 2026-11-30 | E&S's House: N/A for all of Tue and for Wed breakfast and lunch (the Gesells stay at Eric's and arrive Wed afternoon). |
 | 2026-12-04 | L&J's House: brie added to Tue 12/22 dinner; ginger cookies added after Wed 12/23 lunch at the Club. |
+| 2026-12-04 | Ginger cookies moved out of the meal row: now an activity, "Make homemade ginger cookies," Wed 12/23 1 to 2:30pm (green), after the Club lunch. |
