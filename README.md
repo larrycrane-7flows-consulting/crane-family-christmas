@@ -38,3 +38,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-12-04 | Ginger cookies moved out of the meal row: now an activity, "Make homemade ginger cookies," Wed 12/23 1 to 2:30pm (green), after the Club lunch. |
 | 2026-12-04 | E&S's House Thu 12/24 dinner: "Lasagna (tentative)," from Eric's 12/4 email ("not 100% yet"). |
 | 2026-12-10 | Gesells arrive Wed 12/23 moved to an estimated 5pm. Added "Gesells depart 8am" Sun 12/27 (blue, travel). |
+| 2026-12-10 | Added "Resort Tours" Sat 12/26 2:30 to 4:30pm (red). |
