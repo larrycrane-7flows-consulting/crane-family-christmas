@@ -43,3 +43,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-12-17 | Wed 12/23: Pickleball moved from 9am to 2 to 4pm (courts were full). Ginger cookies moved from 1pm to 10 to 11am, before the Club lunch. |
 | 2026-12-17 | Wed 12/23: Pickleball title now reads "Pickleball - Court 3". |
 | 2026-12-17 | L&J's House Fri 12/25 breakfast: "Einstein bagels" changed to "Bagels w/ cream cheese". |
+| 2026-12-18 | Sat 12/26: added "Lunch at Hula's 12:30 - 2:00pm" as a note inside the Old Town Scottsdale box. |
