@@ -177,6 +177,38 @@
     position: absolute; right: 26px; bottom: -2px; display: none;
   }
 
+  /* phone layout: one card per day, stacked and scrolling */
+  .agenda { display: none; }
+  @media screen and (max-width: 900px), screen and (max-height: 500px) {
+    html, body { height: auto; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow: visible; }
+    .snow { overflow: hidden; }
+    .flake:nth-child(n+16) { display: none; }
+    header { flex-wrap: wrap; gap: 6px 10px; padding: 0 12px 12px; }
+    h1 { font-size: clamp(27px, 8.2vw, 44px); text-align: center; }
+    .holly { width: 34px; height: 28px; }
+    .dates, .countdown { position: static; }
+    .dates { order: 1; width: 100%; text-align: center; font-size: 14px; }
+    .countdown { order: 2; font-size: 14px; }
+    .frame { flex: none; margin: 0 10px 16px; padding: 7px; }
+    .cal { display: none; }
+    .agenda { display: block; flex: 1; min-width: 0; background: var(--paper); border-radius: 12px; overflow: hidden; }
+    .agenda .day { border-left: 0; padding: 10px 8px; }
+    .agenda .day .dow { font-size: 28px; }
+    .agenda .day .md { font-size: 14px; }
+    .agenda .day .tag { font-size: 13px; }
+    .agenda .list { padding: 10px 10px 14px; }
+    .agenda .ev { position: static; font-size: 17px; line-height: 1.3; padding: 8px 11px; margin-bottom: 8px; }
+    .agenda .ev .when { display: block; font-size: 14px; font-weight: 800; }
+    .agenda .ev .note { font-size: 15px; opacity: 1; }
+    .agenda .menu { background: #fbf3e2; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; margin-top: 8px; font-size: 16px; line-height: 1.35; }
+    .agenda .menu b { display: block; color: var(--berry); font-weight: 800; }
+    .agenda .menu span { font-weight: 800; }
+  }
+
+  @media screen and (max-width: 480px) { .holly { display: none; } }
+
   @media print {
     @page { size: landscape; margin: 0.3in; }
     body { overflow: visible; height: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -214,10 +246,12 @@
 
 <div class="frame">
   <div class="cal" id="cal"></div>
+  <div class="agenda" id="agenda"></div>
 </div>
 
 <script>
 // Calendar events, pulled from eM Client on 2026-11-30. Times are 24-hour.
+// "when" replaces the start and end times on the phone layout only.
 const DAYS = [
   { dow: "Tuesday",   md: "Dec 22" },
   { dow: "Wednesday", md: "Dec 23" },
@@ -228,20 +262,20 @@ const DAYS = [
 ];
 
 const EVENTS = [
-  { day: 0, start: 14,   end: 15.5, kind: "travel", title: "✈️ John & London's flight lands 3:40pm" },
-  { day: 0, start: 16,   end: 17,   kind: "travel", title: "🚗 Bill & Lynda arrive" },
+  { day: 0, start: 14,   end: 15.5, kind: "travel", title: "✈️ John & London's flight lands 3:40pm", when: "3:40pm" },
+  { day: 0, start: 16,   end: 17,   kind: "travel", title: "🚗 Bill & Lynda arrive", when: "4pm" },
   { day: 1, start: 10,   end: 11,   kind: "family", title: "🍪 Make homemade ginger cookies" },
   { day: 1, start: 11,   end: 12.5, kind: "dinner", title: "🥗 Lunch at Club" },
   { day: 1, start: 14,   end: 16,   kind: "family", title: "🏓 Crane National Pickleball Championship - Anthem CC Court 3" },
-  { day: 1, start: 17,   end: 18,   kind: "travel", title: "🎄 Gesells arrive (est. 5pm)" },
+  { day: 1, start: 17,   end: 18,   kind: "travel", title: "🎄 Gesells arrive (est. 5pm)", when: "About 5pm" },
   { day: 3, start: 10,   end: 11,   kind: "church", title: "🎁 Open Gifts" },
   { day: 3, start: 14,   end: 16,   kind: "dinner", title: "🎄 Christmas Lunch" },
   { day: 4, start: 11,   end: 15,   kind: "family", title: "🌵 Old Town Scottsdale", note: "Lunch at Hula's Modern Tiki<br>12:30 - 2:00pm" },
   { day: 4, start: 15,   end: 17,   kind: "dinner", title: "🏨 Resort Tours" },
   { day: 2, start: 15.5, end: 16.5, kind: "church", title: "⛪ Christmas Eve Service" },
   { day: 2, start: 17,   end: 20,   kind: "dinner", title: "🍽️ Dinner at Eric & Sus'" },
-  { day: 5, start: 8,    end: 9,    kind: "travel", title: "🚗 Gesells depart 8am" },
-  { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am" },
+  { day: 5, start: 8,    end: 9,    kind: "travel", title: "🚗 Gesells depart 8am", when: "8am" },
+  { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am", when: "10:10am" },
 ];
 
 // Meal plan by house, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank.
@@ -316,6 +350,25 @@ HOUSES.forEach(h => {
 });
 cal.appendChild(mealWrap);
 cal.style.gridTemplateRows = "auto 1fr repeat(" + HOUSES.length * (MEALS.length + 1) + ", auto)";
+
+// phone layout: the same events and meals as one card per day (blank and N/A meals are skipped)
+const agenda = document.getElementById("agenda");
+DAYS.forEach((d, i) => {
+  const h = el("div", "day " + (d.cls || ""));
+  h.innerHTML = `<div class="dow">${d.dow}</div><div class="md">${d.md}</div>` + (d.tag ? `<div class="tag">${d.tag}</div>` : "");
+  agenda.appendChild(h);
+  const list = el("div", "list");
+  EVENTS.filter(e => e.day === i).sort((a, b) => a.start - b.start).forEach(e => {
+    const when = e.when || fmt(e.start) + " to " + fmt(e.end);
+    list.appendChild(el("div", "ev " + e.kind, `<span class="when">${when}</span>${e.title}` + (e.note ? `<span class="note">${e.note}</span>` : "")));
+  });
+  HOUSES.forEach(house => {
+    const meals = MEALS.filter(([name]) => house.meals[name][i] && house.meals[name][i] !== "N/A");
+    if (!meals.length) return;
+    list.appendChild(el("div", "menu", `<b>🏠 ${house.name}</b>` + meals.map(([name, icon]) => `<div>${icon} <span>${name}:</span> ${house.meals[name][i]}</div>`).join("")));
+  });
+  agenda.appendChild(list);
+});
 
 // string of lights
 (function () {

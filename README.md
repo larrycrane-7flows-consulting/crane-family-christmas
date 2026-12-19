@@ -5,6 +5,7 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 **Live at https://christmas.larrycrane.net.** Nothing links to it, and it tells search engines not to index it. It is not private: anyone with the link can see it, and this repo is public.
 
 - **Hosting:** GitHub Pages from this repo's `main` branch. The `CNAME` file holds the domain. The DNS record is a CNAME for `christmas` at Namecheap, pointing to `larrycrane-7flows-consulting.github.io`. The main larrycrane.net site (Adobe Portfolio) is separate and untouched.
+- **Phone layout:** screens up to 900px wide, or 500px tall, get one scrolling card per day instead of the grid. It uses the same `EVENTS` and `HOUSES` lists, shows event times, and skips blank and N/A meals. An event's optional `when` text replaces its times there. If a travel time changes, update `when` too.
 - **Time grid:** 7am to 9pm, one column per day.
 - **Meal rows:** two sections along the bottom, E&S's House first, then L&J's House, each with breakfast, lunch and dinner. Read-only on the page. Meals come from the `HOUSES` list in `index.html`, which Claude updates when Larry sends changes.
 - **Events:** copied by hand from Larry's eM Client calendar. The page does not sync. To change events, edit the `EVENTS` list near the top of the script in `index.html`, then commit and push. The site updates in about a minute.
@@ -46,3 +47,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-12-18 | Sat 12/26: added "Lunch at Hula's 12:30 - 2:00pm" as a note inside the Old Town Scottsdale box. |
 | 2026-12-18 | Wed 12/23: Pickleball title now reads "Crane National Pickleball Championship - Anthem CC Court 3". |
 | 2026-12-18 | Sat 12/26: lunch note now uses the full restaurant name, "Hula's Modern Tiki". |
+| 2026-12-19 | Added a phone layout (one scrolling card per day) after complaints that the page did not work on iPhones. Desktop and print are unchanged. |
