@@ -170,6 +170,7 @@
     border-left: 1px solid var(--line); border-top: 1px solid var(--line);
     font-size: 12.5px; line-height: 1.25; font-weight: 700; color: var(--berry);
     background: #fbf3e2;
+    white-space: pre-line;
   }
   .meal-grid { display: contents; }
 
@@ -203,6 +204,7 @@
     .agenda .ev .when { display: block; font-size: 14px; font-weight: 800; }
     .agenda .ev .note { font-size: 15px; opacity: 1; }
     .agenda .menu { background: #fbf3e2; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; margin-top: 8px; font-size: 16px; line-height: 1.35; }
+    .agenda .menu div { white-space: pre-line; }
     .agenda .menu b { display: block; color: var(--berry); font-weight: 800; }
     .agenda .menu span { font-weight: 800; }
   }
@@ -278,7 +280,7 @@ const EVENTS = [
   { day: 5, start: 9.25, end: 10.5, kind: "travel", title: "✈️ John & London's flight departs 10:10am", when: "10:10am" },
 ];
 
-// Meal plan by house, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank.
+// Meal plan by house, one entry per day: Tue, Wed, Thu, Fri, Sat, Sun. "" leaves the cell blank. "\n" starts a new line.
 const HOUSES = [
   { name: "E&S's House", meals: {
     Breakfast: ["N/A", "N/A", "", "", "", ""],
@@ -288,7 +290,7 @@ const HOUSES = [
   { name: "L&J's House", meals: {
     Breakfast: ["N/A", "Cereal & yogurt w/ fruit", "Eggs & pancakes w/ blueberries", "Bagels w/ cream cheese", "Cereal & yogurt w/ fruit", "Eggs & waffles w/ strawberries"],
     Lunch:     ["N/A", "At the Club", "Sandwiches & chips", "Beef tenderloin, scalloped potatoes, cream spinach, rolls, dessert", "In town", "N/A"],
-    Dinner:    ["Apps: Brie, Meal: Pot pies", "Apps: Chips & chile con queso, Meal: Shredded beef tacos", "At Eric & Sus'", "Tamales", "Red beans & rice, cornbread", "N/A"],
+    Dinner:    ["Apps: Brie\nMeal: Pot pies", "Apps: Chips & chile con queso\nMeal: Shredded beef tacos", "At Eric & Sus'", "Tamales", "Red beans & rice, cornbread", "N/A"],
   }},
 ];
 
