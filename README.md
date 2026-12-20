@@ -48,3 +48,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-12-18 | Wed 12/23: Pickleball title now reads "Crane National Pickleball Championship - Anthem CC Court 3". |
 | 2026-12-18 | Sat 12/26: lunch note now uses the full restaurant name, "Hula's Modern Tiki". |
 | 2026-12-19 | Added a phone layout (one scrolling card per day) after complaints that the page did not work on iPhones. Desktop and print are unchanged. |
+| 2026-12-20 | Tue 12/22: Bill & Lynda arrive moved from 4pm to 1pm. |
