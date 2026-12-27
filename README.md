@@ -2,7 +2,7 @@
 
 A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 12/27, 2026.
 
-**Live at https://christmas.larrycrane.net.** Nothing links to it, and it tells search engines not to index it. It is not private: anyone with the link can see it, and this repo is public.
+**Taken down 2026-12-27, after Christmas. The repo is archived (read-only) on GitHub, not deleted.** To bring the page back: unarchive the repo, turn GitHub Pages back on from `main` with the `christmas.larrycrane.net` domain, and check the Namecheap DNS record below still exists. It was hidden but not private while live, and this repo is public.
 
 - **Hosting:** GitHub Pages from this repo's `main` branch. The `CNAME` file holds the domain. The DNS record is a CNAME for `christmas` at Namecheap, pointing to `larrycrane-7flows-consulting.github.io`. The main larrycrane.net site (Adobe Portfolio) is separate and untouched.
 - **Phone layout:** screens up to 900px wide, or 500px tall, get one scrolling card per day instead of the grid. It uses the same `EVENTS` and `HOUSES` lists, shows event times, and skips blank and N/A meals. An event's optional `when` text replaces its times there. If a travel time changes, update `when` too.
@@ -52,3 +52,4 @@ A one-page landscape calendar for the family's Christmas week, Tue 12/22 to Sun 
 | 2026-12-20 | L&J's House dinners: Tue "Apps: Brie, Meal: Pot pies"; Wed "Apps: Chips & chile con queso, Meal: Shredded beef tacos"; Sat cornbread added to red beans & rice. |
 | 2026-12-20 | L&J's Tue and Wed dinners: "Apps" and "Meal" now on separate lines. |
 | 2026-12-22 | Tue 12/22: added "Independence Bowl: Arizona State vs. Washington, 6:30pm on ESPN" (8:30pm ET kickoff). Box runs to 9pm, where the grid ends. |
+| 2026-12-27 | Taken down after Christmas: GitHub Pages turned off and the repo archived. Nothing deleted. |
